@@ -1,4 +1,4 @@
-
+@'
 name: Portfolio Deployment
 
 on:
@@ -31,6 +31,8 @@ jobs:
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload Portfolio Files
         uses: actions/upload-pages-artifact@v3
@@ -40,3 +42,4 @@ jobs:
       - name: Deploy Portfolio
         id: deployment
         uses: actions/deploy-pages@v4
+'@ | Set-Content -Encoding utf8 ".github\workflows\deploy.yml"
